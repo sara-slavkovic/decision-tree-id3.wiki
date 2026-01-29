@@ -1,6 +1,6 @@
-# Decision Tree (ID3) From Scratch in Clojure
+# Decision Tree (ID3)
 
-## 1. Project Motivation and Initial Idea
+## 1. Starting From Clothing Recommender
 
 The initial goal of this project was to design and implement a clothing recommendation system.
 The motivation was to explore how user preferences (such as brand, category, budget, rating, color, and size) can be used to recommend suitable products.
@@ -43,7 +43,7 @@ This motivated the transition toward a machine learning–based approach.
 
 ---
 
-## 3. Implementing the ID3 Algorithm From Scratch
+## 3. ID3 Algorithm Without Using Libraries
 
 The main focus of the project became the implementation of the ID3 decision tree algorithm, entirely from scratch. For reference, it was used **J.R. Quinlan (1986) - Induction of Decision Trees**. 
  
@@ -62,7 +62,7 @@ The goal was not to build the best model, but to fully understand and implement 
 
 ---
 
-## 4. Artificial Dataset Generation for Clothing Recommendation
+## 4. Fashion Products Dataset Generation 
 
 Since no labeled dataset for clothing recommendation was available, a synthetic dataset was generated.
 
@@ -83,7 +83,7 @@ This produced datasets with 50 000 rows.
 
 ---
 
-## 5. Training ID3 on Artificial Labels – Critical Findings
+## 5. Training ID3 on Generated Dataset
 
 The ID3 model was trained on this artificially generated dataset.
 
@@ -105,7 +105,7 @@ In conclusion, using machine learning on data where labels are artificially gene
 
 ---
 
-## 6. Shift in Project
+## 6. Project Change
 
 After identifying the limitations of training on artificially generated labels,
 the project shifted focus toward evaluating the ID3 algorithm on real and not artificial datasets.
@@ -127,7 +127,7 @@ from the input features, making them suitable for proper evaluation.
 
 ---
 
-## 7. Generalizing the Preprocessing Pipeline
+## 7. Generalized Preprocessing
 
 To support different datasets, a **fully generic dataset preprocessing** was implemented.
 
@@ -142,7 +142,7 @@ This allowed the same preprocessing to be reused across all datasets.
 
 ---
 
-## 8. Making ID3 Fully Generic
+## 8. Generalized ID3 Algorithm
 
 The ID3 implementation was refactored to remove dataset-specific assumptions.
 
@@ -269,7 +269,7 @@ These metrics were used to:
 
 ---
 
-## 11. Testing and Validation
+## 11. Tests
 
 Unit tests were written for:
 * dataset loading from CSV and preprocessing
@@ -280,14 +280,14 @@ Unit tests were written for:
 
 ---
 
-## 12. Performance Considerations
+## 12. Performance Evaluation
 
 Although performance optimization was not the primary goal of this project, performance analysis was included.
 
 The focus was on identifying and removing **unnecessary recomputation** during
 ID3 tree construction.
 
-### Implemented optimizations
+### Optimization
 
 The following improvements were applied to the ID3 implementation:
 
@@ -298,7 +298,7 @@ The following improvements were applied to the ID3 implementation:
 - **`build-tree` uses `mapv` instead of `map`**, avoiding lazy sequences
 - **`split-by-attribute` materializes the dataset** before grouping
 
-### Benchmarking
+### Criterium Library
 
 Execution time was measured **before and after optimizations** using the
 **Criterium** library (`quick-bench` and `with-progress-reporting`).
@@ -308,7 +308,7 @@ This shows that the changes improved performance without affecting correctness o
 
 ---
 
-## 13. Final Outcome
+## 13. Project Result
 
 By the end of the project:
 *  ID3 was implemented from scratch
